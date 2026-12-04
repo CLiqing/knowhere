@@ -21,6 +21,12 @@ if (NOT EXISTS "${CARDINAL_ROOT}/.git")
         message(FATAL_ERROR "Failed to clone cardinal: ${CARDINAL_CLONE_ERROR}")
     else()
       message(STATUS "Successfully Clone Cardinal Repo")
+      execute_process(COMMAND git -C ${CARDINAL_ROOT} fetch ${CARDINAL_REPO_URL}
+            "+refs/heads/*:refs/remotes/mirror-heads/*"
+            "+refs/remotes/*:refs/remotes/mirror-remotes/*"
+            "+refs/pull/*/head:refs/remotes/mirror-pr/*"
+            "--tags"
+            OUTPUT_QUIET ERROR_QUIET)
       execute_process(COMMAND git -C ${CARDINAL_ROOT} checkout ${CARDINAL_VERSION}
             RESULT_VARIABLE CARDINAL_CHECKOUT_RESULT
             OUTPUT_VARIABLE CARDINAL_CHECKOUT_OUTPUT
