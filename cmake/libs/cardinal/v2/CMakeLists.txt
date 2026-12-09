@@ -3,7 +3,7 @@ project(knowhere CXX C)
 
 # Use short SHA1 as version
 # currenly checkout a commit for cardinal v2. TODO: need a tag here
-set(CARDINAL_VERSION v3.0.12 )
+set(CARDINAL_VERSION 307c72b7958414db98de6d8d7418887907a6fcc1 )
 set(CARDINAL_REPO_URL "https://github.com/zilliztech/cardinal.git")
 
 set(CARDINAL_ROOT  "${KNOWHERE_THRID_ROOT}/cardinalv2")
@@ -21,6 +21,12 @@ if (NOT EXISTS "${CARDINAL_ROOT}/.git")
         message(FATAL_ERROR "Failed to clone cardinal: ${CARDINAL_CLONE_ERROR}")
     else()
       message(STATUS "Successfully Clone Cardinal Repo")
+      execute_process(COMMAND git -C ${CARDINAL_ROOT} fetch ${CARDINAL_REPO_URL}
+            "+refs/heads/*:refs/remotes/mirror-heads/*"
+            "+refs/remotes/*:refs/remotes/mirror-remotes/*"
+            "+refs/pull/*/head:refs/remotes/mirror-pr/*"
+            "--tags"
+            OUTPUT_QUIET ERROR_QUIET)
       execute_process(COMMAND git -C ${CARDINAL_ROOT} checkout ${CARDINAL_VERSION}
             RESULT_VARIABLE CARDINAL_CHECKOUT_RESULT
             OUTPUT_VARIABLE CARDINAL_CHECKOUT_OUTPUT
